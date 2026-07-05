@@ -1,0 +1,5 @@
+# The PAW SDK is published on its own package index, not public PyPI.
+# Install with:
+#   pip install -r requirements.txt --extra-index-url https://pypi.programasweights.com/simple/
+# (llama-cpp-python is pulled from public PyPI as a dependency.)
+programasweights

@@ -1,0 +1,14 @@
+# model cache (downloaded GGUF base models + adapters)
+paw-cache/
+*.gguf
+*.paw
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# os
+.DS_Store

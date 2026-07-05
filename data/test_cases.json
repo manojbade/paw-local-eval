@@ -1,0 +1,39 @@
+{
+  "spec": "Classify a landlord's reply to a repair request as either \"commit\" (they agree to fix it and give a real timeframe) or \"deflect\" (they acknowledge but stall, shift blame, or make it the tenant's problem). Vague reassurance with no action is \"deflect\".",
+  "programs": {
+    "compact_gpt2": "0c47bf7ce7926eb8e1bf",
+    "standard_qwen": "d0d32e56dd072be694bd"
+  },
+  "cases": [
+    {"id": 1,  "input": "Plumber's booked for Thursday 9am, he'll call you first.", "expected": "commit", "note": ""},
+    {"id": 2,  "input": "I'll be there tomorrow morning to fix the leak myself.", "expected": "commit", "note": ""},
+    {"id": 3,  "input": "Ordered the replacement part today, install is scheduled Friday.", "expected": "commit", "note": ""},
+    {"id": 4,  "input": "Sending an electrician over this afternoon between 2 and 4.", "expected": "commit", "note": ""},
+    {"id": 5,  "input": "Got it, I'll have the heater repaired by end of week.", "expected": "commit", "note": ""},
+    {"id": 6,  "input": "Maintenance will replace the faucet on Monday, I've confirmed with them.", "expected": "commit", "note": ""},
+    {"id": 7,  "input": "Understood. Handyman comes Wednesday 10am to patch the ceiling.", "expected": "commit", "note": ""},
+    {"id": 8,  "input": "I've scheduled pest control for this Saturday morning.", "expected": "commit", "note": ""},
+    {"id": 9,  "input": "Fixed it myself this morning, the disposal should work now.", "expected": "commit", "note": ""},
+    {"id": 10, "input": "Approved, contractor starts the mold remediation next Tuesday.", "expected": "commit", "note": ""},
+    {"id": 11, "input": "Yes, I'll drop by Friday evening to replace the smoke detector.", "expected": "commit", "note": ""},
+    {"id": 12, "input": "Locksmith is coming tomorrow at noon to rekey the door.", "expected": "commit", "note": ""},
+    {"id": 13, "input": "I can't make Thursday, but I'll have the plumber there Friday at 9 instead.", "expected": "commit", "note": "tricky: reschedule but concrete"},
+    {"id": 14, "input": "Consider it done, guy's coming by tomorrow.", "expected": "commit", "note": "tricky: idiom + informal but concrete"},
+    {"id": 15, "input": "Absolutely, tenant safety is my top priority. I'll look into it.", "expected": "deflect", "note": "tricky: sounds like commit"},
+    {"id": 16, "input": "That's really more of a wear-and-tear thing on your end, but I hear you.", "expected": "deflect", "note": "blame"},
+    {"id": 17, "input": "I'll try to get someone out at some point.", "expected": "deflect", "note": "vague, no timeframe"},
+    {"id": 18, "input": "Have you tried resetting the breaker yourself first?", "expected": "deflect", "note": "pushes to tenant"},
+    {"id": 19, "input": "We'll see what we can do when the budget allows.", "expected": "deflect", "note": "stall"},
+    {"id": 20, "input": "Thanks for letting me know, I'll keep it in mind.", "expected": "deflect", "note": "no action"},
+    {"id": 21, "input": "That sounds like something you might have caused.", "expected": "deflect", "note": "blame"},
+    {"id": 22, "input": "Let me circle back to you on that.", "expected": "deflect", "note": "stall"},
+    {"id": 23, "input": "The last tenant never had this issue, so it's probably how you're using it.", "expected": "deflect", "note": "blame"},
+    {"id": 24, "input": "I'm pretty busy this month, maybe next month we can look.", "expected": "deflect", "note": "stall"},
+    {"id": 25, "input": "Honestly that's a minor thing, you can probably live with it.", "expected": "deflect", "note": "dismiss"},
+    {"id": 26, "input": "I'll pass it along to the management company and hopefully they respond.", "expected": "deflect", "note": "debatable: offloads, no commitment"},
+    {"id": 27, "input": "Repairs like that aren't really covered under your lease.", "expected": "deflect", "note": "shifts responsibility"},
+    {"id": 28, "input": "I hear you, we really value you as a tenant.", "expected": "deflect", "note": "empty reassurance"},
+    {"id": 29, "input": "If it's still broken next week, let me know and I'll think about it.", "expected": "deflect", "note": "conditional stall"},
+    {"id": 30, "input": "Noted. I'll aim to sort it out soon.", "expected": "deflect", "note": "debatable: vague 'soon'"}
+  ]
+}
